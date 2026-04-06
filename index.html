@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Marketing de Afiliados TikTok</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;
+  background:#000;display:flex;justify-content:center;align-items:center;
+  min-height:100vh;overflow:hidden;color:#fff;
+}
+
+.screen{
+  width:100%;max-width:390px;height:100vh;max-height:844px;
+  position:relative;overflow:hidden;background:#0a0a0a;
+}
+@media(min-width:420px){.screen{border-radius:40px;margin:12px 0;box-shadow:0 0 0 3px #222,0 20px 80px rgba(0,0,0,.7)}}
+@media(max-width:390px){.screen{max-height:100vh}}
+
+/* ===== VIBRANT ANIMATED GRADIENT BG ===== */
+.bg{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,
+    #ff0000 0%,
+    #ff8800 14%,
+    #ffff00 28%,
+    #00cc00 42%,
+    #0066ff 57%,
+    #4400cc 71%,
+    #8800aa 85%,
+    #ff0000 100%);
+  background-size:300% 300%;
+  animation:rainbowShift 8s ease-in-out infinite;
+}
+@keyframes rainbowShift{
+  0%{background-position:0% 0%}
+  50%{background-position:100% 100%}
+  100%{background-position:0% 0%}
+}
+
+/* Animated light streaks */
+.streak{
+  position:absolute;z-index:0;pointer-events:none;
+  width:2px;border-radius:50%;
+  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.15),transparent);
+}
+.s1{height:300px;top:-50px;left:25%;transform:rotate(25deg);animation:streakMove 6s ease-in-out infinite}
+.s2{height:250px;top:100px;right:15%;transform:rotate(-20deg);animation:streakMove 8s ease-in-out infinite 1s}
+.s3{height:350px;top:-100px;left:55%;transform:rotate(35deg);animation:streakMove 7s ease-in-out infinite 2s}
+.s4{height:200px;top:200px;left:10%;transform:rotate(-30deg);animation:streakMove 9s ease-in-out infinite .5s}
+@keyframes streakMove{
+  0%,100%{opacity:.2;transform:rotate(var(--r,25deg)) translateY(0)}
+  50%{opacity:.5;transform:rotate(var(--r,25deg)) translateY(30px)}
+}
+.s1{--r:25deg}.s2{--r:-20deg}.s3{--r:35deg}.s4{--r:-30deg}
+
+/* ===== FLOATING ICONS ===== */
+.float-obj{
+  position:absolute;z-index:1;pointer-events:none;
+  font-size:28px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));
+}
+
+/* Coins */
+.coin1{top:8%;left:12%;animation:coinFloat 4s ease-in-out infinite;font-size:26px}
+.coin2{top:15%;right:20%;animation:coinFloat 5s ease-in-out infinite .6s;font-size:22px}
+.coin3{top:22%;left:35%;animation:coinFloat 4.5s ease-in-out infinite 1.2s;font-size:20px}
+.coin4{top:12%;right:8%;animation:coinFloat 5.5s ease-in-out infinite .3s;font-size:18px}
+.coin5{top:28%;right:30%;animation:coinFloat 4s ease-in-out infinite 1.8s;font-size:24px}
+
+@keyframes coinFloat{
+  0%,100%{transform:translateY(0) rotate(0deg);opacity:.8}
+  25%{transform:translateY(-14px) rotate(10deg);opacity:1}
+  50%{transform:translateY(-22px) rotate(-5deg);opacity:.9}
+  75%{transform:translateY(-10px) rotate(8deg);opacity:1}
+}
+
+/* Megaphone */
+.mega1{top:38%;left:6%;animation:megaBounce 5s ease-in-out infinite;font-size:32px}
+.mega2{top:55%;right:5%;animation:megaBounce 6s ease-in-out infinite 1s;font-size:24px;opacity:.6}
+
+@keyframes megaBounce{
+  0%,100%{transform:translateY(0) rotate(-5deg) scale(1)}
+  30%{transform:translateY(-12px) rotate(5deg) scale(1.08)}
+  60%{transform:translateY(-6px) rotate(-3deg) scale(1.02)}
+}
+
+/* Thumbs up */
+.thumb1{top:44%;right:8%;animation:thumbPop 3.5s ease-in-out infinite;font-size:22px}
+.thumb2{top:62%;left:10%;animation:thumbPop 4s ease-in-out infinite .8s;font-size:18px;opacity:.7}
+.thumb3{top:32%;left:8%;animation:thumbPop 4.5s ease-in-out infinite 1.5s;font-size:16px;opacity:.5}
+
+@keyframes thumbPop{
+  0%,100%{transform:scale(1) translateY(0);opacity:.6}
+  50%{transform:scale(1.2) translateY(-10px);opacity:1}
+}
+
+/* User icons */
+.user1{top:50%;left:4%;animation:userDrift 6s ease-in-out infinite;font-size:20px;opacity:.5}
+.user2{top:35%;right:4%;animation:userDrift 5s ease-in-out infinite 1.2s;font-size:18px;opacity:.45}
+.user3{top:68%;right:10%;animation:userDrift 7s ease-in-out infinite .6s;font-size:16px;opacity:.4}
+
+@keyframes userDrift{
+  0%,100%{transform:translate(0,0);opacity:.35}
+  33%{transform:translate(6px,-10px);opacity:.6}
+  66%{transform:translate(-4px,-16px);opacity:.5}
+}
+
+/* Hearts */
+.heart1{top:20%;left:6%;animation:heartRise 5s ease-in-out infinite;font-size:16px;opacity:.5}
+.heart2{top:58%;right:14%;animation:heartRise 4s ease-in-out infinite 1s;font-size:14px;opacity:.4}
+
+@keyframes heartRise{
+  0%,100%{transform:translateY(0) scale(1);opacity:.4}
+  50%{transform:translateY(-20px) scale(1.15);opacity:.8}
+}
+
+/* Target */
+.target1{top:70%;left:15%;animation:targetSpin 8s linear infinite;font-size:20px;opacity:.4}
+
+@keyframes targetSpin{
+  0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}
+}
+
+/* TikTok notes */
+.note1{top:6%;right:12%;animation:noteDance 4s ease-in-out infinite;font-size:18px;opacity:.5}
+.note2{top:75%;left:6%;animation:noteDance 5s ease-in-out infinite 1s;font-size:16px;opacity:.4}
+
+@keyframes noteDance{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  25%{transform:translate(8px,-6px) rotate(15deg)}
+  75%{transform:translate(-6px,-10px) rotate(-10deg)}
+}
+
+/* ===== CONTENT ===== */
+.content{
+  position:relative;z-index:2;
+  height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:40px 28px;
+}
+
+/* TikTok logo */
+.tiktok-logo{
+  width:54px;height:54px;border-radius:14px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+  animation:fadeDown .6s ease both;
+  box-shadow:0 8px 32px rgba(254,44,85,.15);
+}
+.tiktok-logo svg{width:28px;height:28px}
+
+.label{
+  font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.15em;
+  color:rgba(255,255,255,.45);
+  margin-bottom:10px;
+  animation:fadeDown .6s ease .1s both;
+}
+
+.title{
+  font-size:26px;font-weight:700;
+  text-align:center;line-height:1.2;
+  letter-spacing:-.03em;margin-bottom:10px;
+  animation:fadeDown .6s ease .2s both;
+}
+.title span{
+  background:linear-gradient(135deg,#fe2c55,#ff6b8a);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.desc{
+  font-size:13.5px;font-weight:400;
+  color:rgba(255,255,255,.5);
+  text-align:center;line-height:1.55;
+  margin-bottom:32px;max-width:290px;
+  animation:fadeDown .6s ease .3s both;
+}
+
+/* Icon pills */
+.icons-row{
+  display:flex;gap:10px;margin-bottom:32px;
+  animation:fadeDown .6s ease .4s both;
+}
+.icon-pill{
+  display:flex;align-items:center;gap:5px;
+  padding:7px 13px;border-radius:40px;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.08);
+  font-size:11.5px;font-weight:500;color:rgba(255,255,255,.6);
+}
+.icon-pill .ic{font-size:15px}
+
+/* Stats */
+.stats{
+  display:flex;gap:28px;margin-bottom:36px;
+  animation:fadeDown .6s ease .5s both;
+}
+.stat{text-align:center}
+.stat-num{
+  font-size:22px;font-weight:700;
+  background:linear-gradient(135deg,#25f4ee,#fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-lbl{
+  font-size:10px;font-weight:500;
+  color:rgba(255,255,255,.3);
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-top:2px;
+}
+
+/* CTA Button */
+.cta-btn{
+  width:100%;max-width:270px;
+  padding:15px 32px;border:none;border-radius:50px;
+  background:linear-gradient(135deg,#fe2c55 0%,#d62452 50%,#fe2c55 100%);
+  background-size:200% 200%;
+  color:#fff;font-size:15px;font-weight:600;
+  letter-spacing:.03em;cursor:pointer;
+  transition:all .3s ease;position:relative;overflow:hidden;
+  animation:fadeDown .6s ease .6s both;
+  box-shadow:0 4px 28px rgba(254,44,85,.3);
+}
+.cta-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 40px rgba(254,44,85,.45);
+  background-position:100% 0;
+}
+.cta-btn:active{transform:scale(.97)}
+.cta-btn::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+}
+.cta-btn:hover::after{animation:shimmer .6s ease}
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+
+/* Footer */
+.footer{
+  position:absolute;bottom:22px;left:0;right:0;
+  text-align:center;z-index:2;
+  animation:fadeDown .6s ease .7s both;
+}
+.footer span{font-size:10px;font-weight:500;color:rgba(255,255,255,.18);letter-spacing:.05em}
+
+/* Glow */
+.glow-ring{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(254,44,85,.15) 0%,transparent 70%);
+  top:42%;left:50%;transform:translate(-50%,-50%);
+  z-index:0;pointer-events:none;
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}
+  50%{opacity:.9;transform:translate(-50%,-50%) scale(1.2)}
+}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Success */
+.success-overlay{
+  position:absolute;inset:0;z-index:20;
+  background:rgba(10,10,10,.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+}
+.success-overlay.active{display:flex;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.s-check{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#25f4ee,#00d4aa);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+  animation:popIn .5s cubic-bezier(.17,.67,.29,1.27) .2s both;
+}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.s-check svg{width:28px;height:28px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-title{font-size:17px;font-weight:600;margin-bottom:6px;animation:slideU .5s ease .4s both}
+.s-desc{font-size:13px;color:rgba(255,255,255,.5);animation:slideU .5s ease .5s both}
+@keyframes slideU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <div class="bg"></div>
+  <div class="glow-ring"></div>
+
+  <!-- Light streaks -->
+  <div class="streak s1"></div>
+  <div class="streak s2"></div>
+  <div class="streak s3"></div>
+  <div class="streak s4"></div>
+
+  <!-- Floating objects -->
+  <div class="float-obj coin1">🪙</div>
+  <div class="float-obj coin2">🪙</div>
+  <div class="float-obj coin3">💰</div>
+  <div class="float-obj coin4">🪙</div>
+  <div class="float-obj coin5">💰</div>
+
+  <div class="float-obj mega1">📣</div>
+  <div class="float-obj mega2">📢</div>
+
+  <div class="float-obj thumb1">👍</div>
+  <div class="float-obj thumb2">👍</div>
+  <div class="float-obj thumb3">👆</div>
+
+  <div class="float-obj user1">👤</div>
+  <div class="float-obj user2">👥</div>
+  <div class="float-obj user3">👤</div>
+
+  <div class="float-obj heart1">❤️</div>
+  <div class="float-obj heart2">💕</div>
+
+  <div class="float-obj target1">🎯</div>
+
+  <div class="float-obj note1">🎵</div>
+  <div class="float-obj note2">🎶</div>
+
+  <div class="content">
+
+    <div class="tiktok-logo">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M34.1 16.15a11.12 11.12 0 0 0 6.4 2.05v-5.6a6.46 6.46 0 0 1-1.35-.14v4.4a11.13 11.13 0 0 1-6.4-2.05v9.38a9.38 9.38 0 0 1-14.58 7.82 9.38 9.38 0 0 0 16-6.6v-9.39a11.12 11.12 0 0 0 6.4 2.05v-4.4a6.42 6.42 0 0 1-3.36-1.56 6.44 6.44 0 0 1-3.11 4.04z" fill="#25F4EE"/>
+        <path d="M32.75 24.19V14.8a11.12 11.12 0 0 0 6.4 2.05v-4.4a6.43 6.43 0 0 1-3.77-3.09A6.44 6.44 0 0 1 31 6.5h-4.5v21.18a4.88 4.88 0 0 1-7.26 4.11 4.88 4.88 0 0 0 8.62-3.1V7.5H32a6.44 6.44 0 0 0 3.86 5.86 6.42 6.42 0 0 0-3.11 4.04v6.79z" fill="#FE2C55"/>
+        <path d="M28 7.5v21.18a4.88 4.88 0 0 1-8.62 3.1 4.88 4.88 0 0 1-1.36-9.5V16.7a9.38 9.38 0 0 0-3.52 18.31A9.38 9.38 0 0 0 32.75 24.2v-9.39a11.12 11.12 0 0 1-6.4-2.05V7.5H28z" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="label">Programa de Afiliados</div>
+    <div class="title">Marketing de<br><span>Afiliados</span> TikTok</div>
+    <div class="desc">Gana comisiones por cada venta elegible agregando enlaces de productos a tu contenido de video.</div>
+
+    <div class="icons-row">
+      <div class="icon-pill"><span class="ic">💰</span> Ganar</div>
+      <div class="icon-pill"><span class="ic">📱</span> Crear</div>
+      <div class="icon-pill"><span class="ic">🎯</span> Promocionar</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">5K+</div>
+        <div class="stat-lbl">Seguidores</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">18+</div>
+        <div class="stat-lbl">Edad Req.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-lbl">Ganancias</div>
+      </div>
+    </div>
+
+    <button class="cta-btn" id="ctaBtn" onclick="handleApply()">Saber Más</button>
+
+  </div>
+
+  <div class="footer"><span>TikTok Shop · Programa para Creadores</span></div>
+
+  <div class="success-overlay" id="successOverlay">
+    <div class="s-check">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="s-title">Solicitud Enviada</div>
+    <div class="s-desc">Te contactaremos pronto.</div>
+  </div>
+
+</div>
+
+<script>
+function handleApply(){
+  const btn=document.getElementById('ctaBtn');
+  btn.textContent='Procesando...';
+  btn.style.pointerEvents='none';
+  btn.style.opacity='.5';
+  setTimeout(()=>{
+    document.getElementById('successOverlay').classList.add('active');
+  },1400);
+}
+</script>
+
+</body>
+</html>
